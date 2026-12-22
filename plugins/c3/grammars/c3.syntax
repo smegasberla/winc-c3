@@ -1,0 +1,70 @@
+# C3
+language c3
+name C3
+extensions c3 c3i
+comment line "//"
+comment block "/*" "*/" nested
+comment block "<*" "*>"
+indent-after "{(["
+string-prefixes x b64
+
+keywords keyword
+  alias asm assert attrdef attrmacro bitstruct break case catch const constdef
+  constset continue default defer do else enum extern fault faultdef for foreach
+  foreach_r fn
+  tlocal if inline import interface lengthof macro module nextcase return static
+  struct switch try typedef union var while
+keywords type
+  any bfloat bool char double float float16 ichar int int128 iptr long
+  short sz typeid uint uint128 ulong untypedlist uptr ushort usz void
+keywords constant
+  false null true
+
+role word capitalized -> type
+role word before ( -> function
+
+mode code
+  @spaces
+  /\/\/.*/                    comment
+  /\/\*/                      comment push block-comment
+  /<\*/                       comment push doc-comment
+  /x'[^'\n]*'/                string
+  /x"[^"\n]*"/                string
+  /x`[^`\n]*`/                string
+  /b64'[^'\n]*'/              string
+  /b64"[^"\n]*"/              string
+  /b64`[^`\n]*`/              string
+  /"/                         string push double
+  /`/                         string push raw
+  /'(\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|[0-7]{1,3}|.)|[^'\\])'/  string
+  /@[A-Za-z_][A-Za-z0-9_]*/   decorator
+  /\$(?:assert|case|default|defined|echo|else|embed|endfor|endforeach|endif|endswitch|eval|error|exec|expand|feat|featdef|feature|for|foreach|if|include|reflect|stringify|switch|typefrom|typeof|vaarg|vaconst|vacount|vasplat)/  keyword
+  /\$[A-Za-z_][A-Za-z0-9_]*/  macro
+  /0[xX][0-9A-Fa-f_]+[uUlL]*/  number
+  /0[bB][01_]+[uUlL]*/        number
+  /0[oO][0-7_]+[uUlL]*/       number
+  /[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eEpP][+-]?[0-9_]+)?[uUlLfFdD]*/  number
+  /[A-Za-z_][A-Za-z0-9_]*/    word
+
+mode block-comment kind comment
+  /\/\*/                      comment push block-comment
+  /\*\//                      comment pop
+  /[^*\/]+/                   comment
+  /[*\/]/                     comment
+
+mode doc-comment kind comment
+  /\*>/                       comment pop
+  /[^*]+/                     comment
+  /\*/                        comment
+
+mode double kind string
+  /\\(?:x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|[0-7]{1,3}|.)/  escape
+  /"/                         string pop
+  /[^"\\]+/                   string
+
+mode raw kind string
+  /`/                         string pop
+  /[^`]+/                     string
+
+fragment spaces
+  /[ \t]+/                    skip

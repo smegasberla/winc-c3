@@ -1,0 +1,480 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "id": "smega.c3",
+  "name": "C3",
+  "version": "1.0.0",
+  "winc": ">=0.3.978",
+  "license": "MIT",
+  "description": "C3 language support: syntax highlighting, c3ls intellisense and formatting, and build, run and test commands for the c3c compiler.",
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "c3c"
+    },
+    {
+      "kind": "process",
+      "command": "c3ls"
+    },
+    {
+      "kind": "process",
+      "command": "bash"
+    },
+    {
+      "kind": "process",
+      "command": "sh"
+    },
+    {
+      "kind": "process",
+      "command": "powershell"
+    },
+    {
+      "kind": "process",
+      "command": "powershell.exe"
+    }
+  ],
+  "requires": [
+    {
+      "program": "c3c",
+      "message": "The C3 compiler is needed for building, running, testing and for c3ls diagnostics. Install it, then restart Winc.",
+      "url": "https://c3-lang.org/getting-started/prebuilt-binaries/",
+      "install": "install-c3c"
+    },
+    {
+      "program": "c3ls",
+      "message": "c3ls is the official C3 language server and formatter. It gives completion, hover, go to definition, diagnostics and formatting. Install it, then restart Winc.",
+      "url": "https://github.com/c3lang/c3ls",
+      "install": "install-c3ls"
+    }
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "c3",
+        "name": "C3",
+        "extensions": [
+          "c3",
+          "c3i"
+        ],
+        "grammar": "grammars/c3.syntax",
+        "lineComments": [
+          "//"
+        ],
+        "blockComments": [
+          [
+            "/*",
+            "*/"
+          ],
+          [
+            "<*",
+            "*>"
+          ]
+        ],
+        "nestedComments": true,
+        "indentUnit": "\t",
+        "indentAfter": [
+          "{",
+          "(",
+          "["
+        ],
+        "editor": {
+          "tabWidth": 4,
+          "insertSpaces": false
+        },
+        "folding": {
+          "imports": "^\\s*import\\s"
+        }
+      }
+    ],
+    "languageServers": [
+      {
+        "language": "c3",
+        "command": "c3ls"
+      }
+    ],
+    "formatters": [
+      {
+        "language": "c3",
+        "command": "c3ls --format --stdin --stdin-filepath {file}"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "c3",
+        "path": "snippets/c3.json"
+      }
+    ],
+    "commands": [
+      {
+        "id": "build",
+        "title": "C3: Build",
+        "command": "c3c build ${setting:extraFlags}",
+        "in": "terminal",
+        "save": "all",
+        "problemPattern": "winc:gcc",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "id": "run",
+        "title": "C3: Run",
+        "command": "c3c run ${setting:extraFlags}",
+        "in": "terminal",
+        "save": "all",
+        "problemPattern": "winc:gcc",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "id": "test",
+        "title": "C3: Test",
+        "command": "c3c test ${setting:extraFlags}",
+        "in": "terminal",
+        "save": "all",
+        "problemPattern": "winc:gcc",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "title": "C3: Check",
+        "command": "c3c build -C ${setting:extraFlags}",
+        "in": "background",
+        "output": "popup",
+        "save": "all",
+        "problemPattern": "winc:gcc",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "id": "clean",
+        "title": "C3: Clean",
+        "command": "c3c clean",
+        "in": "background",
+        "output": "notify",
+        "confirm": "Remove the build output of this project?",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "id": "run-file",
+        "title": "C3: Compile and Run File",
+        "command": "c3c compile-run ${file:path}",
+        "in": "terminal",
+        "save": "file",
+        "problemPattern": "winc:gcc",
+        "when": {
+          "languages": [
+            "c3"
+          ]
+        }
+      },
+      {
+        "id": "check-file",
+        "title": "C3: Check File",
+        "command": "c3c compile-only -C ${file:path}",
+        "in": "background",
+        "output": "popup",
+        "save": "file",
+        "problemPattern": "winc:gcc",
+        "when": {
+          "languages": [
+            "c3"
+          ]
+        }
+      },
+      {
+        "id": "init",
+        "title": "C3: New Project…",
+        "command": "c3c init ${input:name}",
+        "cwd": "${input:parent}",
+        "in": "terminal",
+        "when": {
+          "remote": false
+        }
+      },
+      {
+        "id": "install-c3ls",
+        "title": "C3: Install c3ls",
+        "shell": false,
+        "command": {
+          "windows": "powershell",
+          "default": "sh"
+        },
+        "args": {
+          "windows": [
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "${plugin:dir}/scripts/install-c3ls.ps1"
+          ],
+          "default": [
+            "${plugin:dir}/scripts/install-c3ls.sh"
+          ]
+        },
+        "in": "terminal",
+        "platforms": [
+          "macos",
+          "linux",
+          "windows"
+        ]
+      },
+      {
+        "id": "install-c3c",
+        "title": "C3: Install the c3c Compiler",
+        "shell": false,
+        "command": {
+          "windows": "powershell",
+          "default": "sh"
+        },
+        "args": {
+          "windows": [
+            "-ExecutionPolicy",
+            "Bypass",
+            "-Command",
+            "iwr -useb https://raw.githubusercontent.com/c3lang/c3c/refs/heads/master/install/install.ps1 | iex"
+          ],
+          "default": [
+            "-c",
+            "curl -fsSL https://raw.githubusercontent.com/c3lang/c3c/refs/heads/master/install/install.sh | bash"
+          ]
+        },
+        "in": "terminal",
+        "confirm": "Download and run the official C3 install script?",
+        "platforms": [
+          "macos",
+          "linux",
+          "windows"
+        ]
+      }
+    ],
+    "dialogs": [
+      {
+        "id": "new-project",
+        "title": "New C3 Project",
+        "description": "Creates a project with project.json and a src folder using c3c init.",
+        "fields": [
+          "name",
+          "parent"
+        ],
+        "footer": {
+          "right": [
+            {
+              "command": "init",
+              "title": "Create"
+            }
+          ]
+        }
+      }
+    ],
+    "inputs": [
+      {
+        "key": "name",
+        "title": "Project name",
+        "type": "text",
+        "placeholder": "my-project",
+        "pattern": "^[A-Za-z0-9._-]+$",
+        "patternMessage": "Use letters, digits, dots, hyphens and underscores."
+      },
+      {
+        "key": "parent",
+        "title": "Folder for the new project",
+        "type": "folder",
+        "default": "${project:root}",
+        "remember": true
+      }
+    ],
+    "settings": [
+      {
+        "key": "extraFlags",
+        "title": "Extra c3c flags",
+        "description": "Passed to build, run, test and check, such as --test-filter or -D FEATURE.",
+        "type": "string",
+        "default": "",
+        "placeholder": "--test-filter math"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "build",
+        "where": "toolbar",
+        "title": "Build",
+        "icon": "winc:build",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "run",
+        "where": "toolbar",
+        "title": "Run",
+        "icon": "winc:run",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "test",
+        "where": "toolbar",
+        "title": "Test",
+        "icon": "winc:test",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "check",
+        "where": "toolbar",
+        "title": "Check",
+        "icon": "winc:check",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      }
+    ],
+    "menus": [
+      {
+        "command": "build",
+        "where": [
+          "project"
+        ],
+        "position": "start",
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "run",
+        "where": [
+          "project"
+        ],
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "test",
+        "where": [
+          "project"
+        ],
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "check",
+        "where": [
+          "project"
+        ],
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "clean",
+        "where": [
+          "project"
+        ],
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "init",
+        "where": [
+          "folder",
+          "project"
+        ],
+        "position": "start"
+      },
+      {
+        "command": "run-file",
+        "where": [
+          "editor"
+        ],
+        "when": {
+          "languages": [
+            "c3"
+          ]
+        }
+      },
+      {
+        "command": "check-file",
+        "where": [
+          "editor"
+        ],
+        "when": {
+          "languages": [
+            "c3"
+          ]
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "build",
+        "key": "ctrl+shift+b",
+        "platforms": [
+          "linux",
+          "windows"
+        ],
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      },
+      {
+        "command": "build",
+        "key": "cmd+shift+b",
+        "platforms": [
+          "macos"
+        ],
+        "when": {
+          "projectFiles": [
+            "project.json"
+          ]
+        }
+      }
+    ]
+  }
+}

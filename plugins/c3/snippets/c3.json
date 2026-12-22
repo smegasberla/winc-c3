@@ -1,0 +1,87 @@
+{
+  "fn": {
+    "prefix": "fn",
+    "description": "Function",
+    "body": "fn ${1:void} ${2:name}(${3})\n{\n\t$0\n}"
+  },
+  "main": {
+    "prefix": "main",
+    "description": "Program entry point",
+    "body": "module ${1:main};\nimport std::io;\n\nfn int main(String[] args)\n{\n\t$0\n\treturn 0;\n}"
+  },
+  "struct": {
+    "prefix": "struct",
+    "description": "Struct",
+    "body": "struct ${1:Name}\n{\n\t$0\n}"
+  },
+  "enum": {
+    "prefix": "enum",
+    "description": "Enum",
+    "body": "enum ${1:Name} : ${2:int}\n{\n\t${3:VALUE},\n}"
+  },
+  "bitstruct": {
+    "prefix": "bitstruct",
+    "description": "Bitstruct",
+    "body": "bitstruct ${1:Name} : ${2:int}\n{\n\t${3:field} : ${4:0}..${5:7};\n}"
+  },
+  "fault": {
+    "prefix": "fault",
+    "description": "Fault definition",
+    "body": "fault ${1:Name}\n{\n\t${2:OCCURRENCE},\n}"
+  },
+  "macro": {
+    "prefix": "macro",
+    "description": "Macro",
+    "body": "macro ${1} ${2:name}(${3})\n{\n\t$0\n}"
+  },
+  "test": {
+    "prefix": "test",
+    "description": "Unit test",
+    "body": "fn void ${1:name}_test()\n{\n\t$0\n}"
+  },
+  "module": {
+    "prefix": "module",
+    "description": "Module declaration",
+    "body": "module ${1:name};"
+  },
+  "import": {
+    "prefix": "import",
+    "description": "Import",
+    "body": "import ${1:std::io};"
+  },
+  "foreach": {
+    "prefix": "foreach",
+    "description": "Foreach loop",
+    "body": "foreach (${1:item} : ${2:list})\n{\n\t$0\n}"
+  },
+  "if": {
+    "prefix": "if",
+    "description": "If statement",
+    "body": "if (${1:condition})\n{\n\t$0\n}"
+  },
+  "switch": {
+    "prefix": "switch",
+    "description": "Switch statement",
+    "body": "switch (${1:value})\n{\ncase ${2:VALUE}:\n\t$0\n}"
+  },
+  "defer": {
+    "prefix": "defer",
+    "description": "Defer statement",
+    "body": "defer ${1:statement};"
+  },
+  "require": {
+    "prefix": "require",
+    "description": "Contract block",
+    "body": "<*\n @require ${1:condition}\n @ensure ${2:result}\n*>"
+  },
+  "interface": {
+    "prefix": "interface",
+    "description": "Interface",
+    "body": "interface ${1:Name}\n{\n\tfn ${2:void} ${3:method}(${4});\n}"
+  },
+  "distinct": {
+    "prefix": "distinct",
+    "description": "Distinct type",
+    "body": "typedef ${1:Name} = distinct ${2:int};"
+  }
+}
