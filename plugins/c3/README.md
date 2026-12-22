@@ -6,6 +6,7 @@ The language server is [c3ls](https://github.com/c3lang/c3ls), the official C3 l
 
 ## What it adds
 
+- **File icon**: `.c3` and `.c3i` files show a C3 icon in the file tree, tabs and language list, in the blue of the official logo. Winc draws these icons itself, so the icon arrives with a Winc release that knows the `c3` extension.
 - **Highlighting** for `.c3` and `.c3i` files: keywords, built-in types, `$` compile-time keywords, attributes (`@inline`, `@operator`), `x"…"`, `b64"…"` and raw string literals, nested `/* … */` comments and `<* … *>` doc comments, plus indentation and import folding.
 - **Intellisense** from c3ls: diagnostics from the compiler, completion with stdlib symbols, signature help, hover, go to definition and declaration, find references, rename, outline, semantic tokens, inlay hints and folding.
 - **Formatting** with c3ls, which reads the file on standard input and honors the nearest `.c3fmt` file. Format with the Format Document command; it is not run on save by default.

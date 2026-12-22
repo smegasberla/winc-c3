@@ -4,7 +4,7 @@
   "type": "declarative",
   "id": "smega.c3",
   "name": "C3",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.3.978",
   "license": "MIT",
   "description": "C3 language support: syntax highlighting, c3ls intellisense and formatting, and build, run and test commands for the c3c compiler.",

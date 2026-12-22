@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- C3 files show the C3 icon in the file tree, in tabs and in the language list, matching the color of the official logo. The icon comes from Winc itself: it appears once Winc includes the `c3` entry of its file icon table.
+
 ## 1.0.0
 
 - First release.
